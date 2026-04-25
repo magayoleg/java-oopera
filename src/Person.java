@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class Person {
     private String name;
     private String surname;
@@ -36,5 +38,17 @@ public class Person {
     @Override
     public String toString() {
         return this.name + " " + this.surname;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Person person = (Person) obj;
+        return Objects.equals(getName(), person.getName()) && Objects.equals(getSurname(), person.getSurname()) && getGender() == person.getGender();
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getName(), getSurname(), getGender());
     }
 }

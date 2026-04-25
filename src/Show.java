@@ -52,27 +52,18 @@ public class Show {
     }
 
     public void printActors() {
-        ArrayList<String> actors = new ArrayList<>();
+        System.out.println(listOfActors);
+    }
 
-        for(Actor actor : listOfActors) {
-            actors.add(actor.getName() + " " + actor.getSurname() + " (" +actor.getHeight() + " см)");
-        }
-
-        System.out.println(actors);
+    public void printDirector() {
+        System.out.println(director);
     }
 
     public void addActorInList(Actor addedActor) {
         boolean isActorOnList = false;
-        String nameAddedActor = addedActor.getName();
-        String surnameAddedActor = addedActor.getSurname();
-        int heightAddedActor = addedActor.getHeight();
 
         for(Actor actor : listOfActors) {
-            if(
-                nameAddedActor.equals(actor.getName()) &&
-                surnameAddedActor.equals(actor.getSurname()) &&
-                heightAddedActor == actor.getHeight()
-            ) {
+            if(actor.equals(addedActor)) {
                 isActorOnList = true;
                 break;
             }
